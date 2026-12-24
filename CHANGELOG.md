@@ -5,6 +5,19 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A [tutorial site](https://doctorlai.github.io/what-is-my-ip/) that CI deploys to
+  GitHub Pages, with SEO metadata, a sitemap, Google Analytics, and Google
+  AdSense. `docs/site.json` turns the ads on or off and sets the client ID. The
+  extension itself still has no analytics or ad code.
+- Privacy policy section on the tutorial site's cookies and how to opt out.
+
+### Fixed
+
+- The API log shows the current host name of the first IP lookup service.
+- The JavaScript badge workflow runs on pushes to `main`, now the default branch.
+
 ## [1.1.3] - 2026-08-10
 
 ### Changed

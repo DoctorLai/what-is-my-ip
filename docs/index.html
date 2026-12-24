@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Show My IP tutorial: see your public and local IP in Chrome</title>
+    <meta
+      name="description"
+      content="Install the Show My IP Chrome extension to see your public and local IP addresses in one click, copy them, and notice when your public address changes."
+    />
+    <meta
+      name="keywords"
+      content="what is my IP, show my IP, IP address, public IP, external IP, local IP, private IP, IPv4, IPv6, WebRTC, Chrome extension"
+    />
+    <link rel="canonical" href="https://doctorlai.github.io/what-is-my-ip/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Show My IP tutorial: see your public and local IP in Chrome"
+    />
+    <meta
+      property="og:description"
+      content="Install the Show My IP Chrome extension to see your public and local IP addresses in one click, copy them, and notice when your public address changes."
+    />
+    <meta property="og:url" content="https://doctorlai.github.io/what-is-my-ip/" />
+    <meta property="og:image" content="https://doctorlai.github.io/what-is-my-ip/popup.png" />
+    <meta name="twitter:card" content="summary" />
+    <script async src="https://doctorlai.github.io/ga.js"></script>
+    <!-- ADSENSE -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --surface: #f6f8fa;
+        --border: #d0d7de;
+        --link: #0645ad;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --surface: #252932;
+          --border: #4b515d;
+          --link: #ffde59;
+        }
+      }
+
+      body {
+        font:
+          1rem / 1.65 system-ui,
+          sans-serif;
+        max-width: 48rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+
+      h1,
+      h2 {
+        line-height: 1.2;
+      }
+
+      a,
+      a:visited {
+        color: var(--link);
+      }
+
+      code {
+        overflow-wrap: break-word;
+      }
+
+      pre {
+        background: var(--surface);
+        border-radius: 0.35rem;
+        font-size: 0.875rem;
+        overflow-x: auto;
+        padding: 0.75rem 1rem;
+      }
+
+      img {
+        border: 1px solid var(--border);
+        border-radius: 0.35rem;
+        height: auto;
+        max-width: 100%;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        margin-top: 2rem;
+        padding-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Show My IP tutorial</h1>
+      <p>
+        Show My IP is a Chrome extension that shows your public and local IP addresses in one click.
+        Your public address is the one that websites see. Your local address identifies your
+        computer on your own network, such as your home Wi-Fi.
+      </p>
+      <p>
+        In this tutorial you install the extension, read both addresses, and find out when your
+        public address changes.
+      </p>
+      <p>
+        <a
+          href="https://chromewebstore.google.com/detail/show-my-ip-addresses-exte/opljiobgnagdjikipnagigiacllolpaj"
+          >Chrome Web Store</a
+        >
+        ·
+        <a href="https://github.com/DoctorLai/what-is-my-ip">Source code</a>
+        ·
+        <a href="https://helloacm.com/what-is-my-ip/">Web tool</a>
+      </p>
+    </header>
+    <main>
+      <h2>1. Install the extension</h2>
+      <p>
+        Open the extension in the
+        <a
+          href="https://chromewebstore.google.com/detail/show-my-ip-addresses-exte/opljiobgnagdjikipnagigiacllolpaj"
+          >Chrome Web Store</a
+        >
+        and click <b>Add to Chrome</b>. To keep its icon in the toolbar, click the puzzle-piece
+        icon, then the pin next to <b>Show My IP Addresses (External and Local)</b>.
+      </p>
+      <p>To run it from the source code instead, download the code with Git:</p>
+      <pre tabindex="0"><code>git clone https://github.com/DoctorLai/what-is-my-ip.git</code></pre>
+      <p>
+        Then open <code>chrome://extensions</code>, turn on <b>Developer mode</b>, click
+        <b>Load unpacked</b>, and select the <code>show-ip</code> folder.
+      </p>
+
+      <h2>2. Read your addresses</h2>
+      <p>Click the icon. The popup looks up your addresses and fills in three boxes:</p>
+      <p>
+        <img
+          src="popup.png"
+          width="300"
+          height="527"
+          alt="The Show My IP popup, with boxes for the external, previous external, and local IP addresses"
+        />
+      </p>
+      <ul>
+        <li>
+          <b>Your External IP Address</b> is your public address. The extension asks two services in
+          case one is down, so you usually see the same address twice. If your network supports
+          IPv6, you may see one IPv6 address and one IPv4 address.
+        </li>
+        <li>
+          <b>Your Previous External IP Address</b> lists the public addresses that the extension has
+          seen, including the current one. New addresses go to the top.
+        </li>
+        <li>
+          <b>Your Local IP Address</b> lists your computer's addresses on its own networks. A VPN or
+          virtual machine can add more. Chrome normally hides these addresses from websites, so an
+          online IP checker can't show them.
+        </li>
+      </ul>
+      <p>
+        The label after each address shows its format, <code>IPv4</code> or <code>IPv6</code>, and
+        its scope. A <code>public</code> address works across the internet. A
+        <code>private</code> address works only inside your own network.
+      </p>
+
+      <h2>3. Copy or refresh</h2>
+      <p>
+        Click the clipboard icon in a box to copy everything in it, including the labels. Click
+        <b>Refresh</b> to look up your addresses again, for example after you connect to a VPN.
+      </p>
+
+      <h2>4. Notice when your public address changes</h2>
+      <p>
+        Your public address can change when your router restarts, when you join another network, or
+        when you use a VPN. Open the popup again later. If the address is new, it appears at the top
+        of the previous addresses, above the old one.
+      </p>
+      <p>
+        The extension keeps the last 50 addresses. If Chrome sync is on, they follow you to your
+        other computers. Click <b>Clear</b> to delete them.
+      </p>
+
+      <h2>If your external address is missing</h2>
+      <p>
+        Tick <b>Show API Log</b> at the bottom of the popup, then click <b>Refresh</b>. A line that
+        starts with <code>Error</code> means that a lookup failed. Check your internet connection,
+        and check that your firewall or VPN allows
+        <code>what-is-my-ip.functionapi.workers.dev</code> and <code>api.ipify.org</code>.
+      </p>
+      <p>
+        These are the two lookup services. Like any website, they see your public address when the
+        extension contacts them. Your local addresses never leave your computer.
+      </p>
+    </main>
+    <footer>
+      <p>
+        This page uses Google Analytics and may show Google AdSense ads. Both use cookies. The
+        extension itself has neither.
+        <a href="https://github.com/DoctorLai/what-is-my-ip/blob/main/PRIVACY.md#tutorial-site"
+          >Privacy policy</a
+        >
+        ·
+        <a href="https://adssettings.google.com/">Opt out of personalized ads</a>
+      </p>
+      <p>
+        <a href="https://github.com/DoctorLai/what-is-my-ip/blob/main/SUPPORT.md">Get help</a>
+      </p>
+    </footer>
+  </body>
+</html>
