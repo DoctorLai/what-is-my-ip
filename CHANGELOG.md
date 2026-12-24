@@ -5,6 +5,8 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-24
+
 ### Added
 
 - A [tutorial site](https://doctorlai.github.io/what-is-my-ip/) that CI deploys to
