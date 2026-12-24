@@ -129,7 +129,7 @@ function lookupExternalIP() {
   $('#ip').val('');
   callThirdParty(
     'https://what-is-my-ip.functionapi.workers.dev/?from=chrome-extension',
-    'what-is-my-ip.justyy.workers.dev'
+    'what-is-my-ip.functionapi.workers.dev'
   );
   callThirdParty('https://api.ipify.org?format=json', 'ipify.org');
 }

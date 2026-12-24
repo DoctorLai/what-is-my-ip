@@ -49,6 +49,16 @@ describe('extension package', () => {
     expect(manifest.host_permissions).toEqual(expect.arrayContaining(endpointHosts));
   });
 
+  test('API log names the host that each lookup contacts', () => {
+    const popup = readProjectFile('show-ip/js/ip.js');
+    const lookups = [...popup.matchAll(/callThirdParty\(\s*'([^']+)',\s*'([^']+)'/g)];
+
+    expect(lookups.length).toBeGreaterThan(0);
+    for (const [, url, name] of lookups) {
+      expect(new URL(url).hostname.endsWith(name)).toBe(true);
+    }
+  });
+
   test('manifest and package.json report the same version', () => {
     const manifest = JSON.parse(readProjectFile('show-ip/manifest.json'));
     const pkg = JSON.parse(readProjectFile('package.json'));
