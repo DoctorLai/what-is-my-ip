@@ -7,7 +7,10 @@
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-blue.svg)](show-ip/manifest.json)
 [![Code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://prettier.io)
 [![License](https://img.shields.io/github/license/DoctorLai/what-is-my-ip.svg)](LICENSE)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/DoctorLai/what-is-my-ip)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+<details>
+<summary>Repository activity and languages</summary>
 
 <!-- Repository stats -->
 
@@ -25,7 +28,8 @@
 [![Top language](https://img.shields.io/github/languages/top/DoctorLai/what-is-my-ip.svg?logo=javascript)](https://github.com/DoctorLai/what-is-my-ip/search?l=javascript)
 [![JavaScript](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDoctorLai%2Fwhat-is-my-ip%2Fbadges%2Fjavascript.json)](https://github.com/DoctorLai/what-is-my-ip/search?l=javascript)
 [![Code size](https://img.shields.io/github/languages/code-size/DoctorLai/what-is-my-ip.svg)](https://github.com/DoctorLai/what-is-my-ip)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+</details>
 
 <!-- Chrome Web Store -->
 
@@ -35,7 +39,9 @@
 
 A lightweight **Chrome extension** that shows both your **external (public)** and **local (internal)** IP addresses in a single click. Each address is labelled by family (**IPv4 / IPv6**) and scope (**public / private**), and your previous public IPs are remembered so you can spot when your address changes.
 
-![screenshot](https://helloacm.com/static/what-is-my-ip.jpg)
+[Tutorial](https://doctorlai.github.io/what-is-my-ip/) · [Ask DeepWiki](https://deepwiki.com/DoctorLai/what-is-my-ip)
+
+<img src="docs/popup.png" width="300" alt="Popup with the external, previous external, and local IP addresses" />
 
 ## Contents
 
@@ -110,6 +116,7 @@ npm run lint       # ESLint
 npm run format     # Prettier (write)
 npm run check      # lint + format check + coverage + build (run before a PR)
 npm run build      # package show-ip/ into dist/show-ip-<version>.zip
+npm run build:site # build the tutorial site into dist/site/
 ```
 
 The browser-independent logic lives in [show-ip/js/iputils.js](show-ip/js/iputils.js) as a UMD module so it runs unchanged in the extension and under Jest. DOM/Chrome wiring stays in [show-ip/js/ip.js](show-ip/js/ip.js).
@@ -129,6 +136,12 @@ minimum threshold (95% statements/lines/functions, 90% branches) and fails the
 build if coverage drops below it. Pull requests receive an updated coverage
 comment with totals, targets, and per-file results after CI completes.
 
+### Tutorial site
+
+CI deploys the [tutorial](https://doctorlai.github.io/what-is-my-ip/) in [docs](docs)
+to GitHub Pages from `main`. To turn its ads on or off or change the AdSense
+client ID, edit [docs/site.json](docs/site.json).
+
 ## Project structure
 
 ```text
@@ -138,11 +151,13 @@ show-ip/              Extension source (Manifest V3)
   js/iputils.js       Pure, tested helpers (validation, classification, parsing)
   js/ip.js            Popup logic / DOM + Chrome API wiring
   _locales/           Localised extension name and short description
+docs/                 Tutorial site and its AdSense settings (site.json)
 tests/                Jest unit tests (helpers + packaging invariants)
 scripts/build.js      Cross-platform zip packager for the Web Store
+scripts/build-site.js Builds the tutorial site
 scripts/coverage-report.js  Validates and renders PR coverage reports
 .github/
-  workflows/ci.yml    CI: lint, format, tests on Node 20/22, coverage + build
+  workflows/ci.yml    CI: lint, format, tests on Node 20/22, coverage, build + tutorial deploy
   workflows/coverage-report.yml  Secure PR coverage comment publisher
   workflows/badges.yml  Publishes JavaScript percentage to the badges branch
   dependabot.yml      Weekly npm + GitHub Actions dependency updates
