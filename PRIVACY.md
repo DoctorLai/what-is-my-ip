@@ -1,11 +1,12 @@
 # Privacy Policy
 
-_Last updated: 2026-07-04_
+_Last updated: 2026-12-24_
 
 **Show My IP Addresses (External and Local)** is designed to be private by
 default. It contains **no analytics, no trackers, and no advertising SDKs**, and
 it does not sell or share any personal data. This document explains exactly what
-the extension does with information on your device.
+the extension does with information on your device. The separate
+[tutorial site](#tutorial-site) does use Google Analytics and Google AdSense.
 
 ## What the extension accesses
 
@@ -52,9 +53,30 @@ content of the pages you visit.
 
 ## Data sharing & sale
 
-We do **not** sell, rent, or share your data with third parties. The only data
-that leaves your device is the network request needed to determine your public
-IP, sent to the endpoints listed above.
+The extension does **not** sell, rent, or share your data with third parties.
+The only data that leaves your device is the network request needed to determine
+your public IP, sent to the endpoints listed above.
+
+## Tutorial site
+
+The [tutorial](https://doctorlai.github.io/what-is-my-ip/) is a static page on
+GitHub Pages, separate from the extension. GitHub handles requests under its
+[privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+The page also loads two Google services, which receive your IP address, browser
+details, and the page address:
+
+- **Google Analytics** uses cookies to count visits. Opt out with the
+  [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout).
+- **Google AdSense** shows ads. Third-party vendors, including Google, use
+  cookies to serve ads based on your prior visits to this and other websites.
+  Google's advertising cookies enable it and its partners to serve ads based on
+  those visits. Opt out of personalized advertising in
+  [Google Ads Settings](https://adssettings.google.com/), or opt out of some
+  third-party vendors' use of these cookies at
+  [www.aboutads.info](https://www.aboutads.info/choices/).
+
+See
+[how Google uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
 
 ## Children's privacy
 

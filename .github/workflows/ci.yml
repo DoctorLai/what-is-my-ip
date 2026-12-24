@@ -95,9 +95,32 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run build:site
       - name: Upload packaged extension
         uses: actions/upload-artifact@v7
         with:
           name: show-ip-extension
           path: dist/*.zip
           if-no-files-found: error
+      - name: Upload tutorial site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/site
+
+  pages:
+    name: Deploy tutorial site
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    needs: build
+    concurrency: pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

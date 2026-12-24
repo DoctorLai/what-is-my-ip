@@ -22,8 +22,10 @@ extension, so the workflow is intentionally lightweight.
 | `show-ip/js/iputils.js`      | Pure, dependency-free helpers — **unit tested**. |
 | `show-ip/js/ip.js`           | Popup logic / DOM + Chrome API wiring.           |
 | `show-ip/_locales/`          | Translations (`messages.json` per locale).       |
+| `docs/`                      | Tutorial site and its AdSense settings.          |
 | `tests/`                     | Jest unit tests.                                 |
 | `scripts/build.js`           | Packages `show-ip/` into a Web Store `.zip`.     |
+| `scripts/build-site.js`      | Builds the tutorial site.                        |
 | `scripts/coverage-report.js` | Validates and renders PR coverage reports.       |
 
 Keep browser-independent logic in `iputils.js` so it can be tested in Node.
